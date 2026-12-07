@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>약리학2 예상문제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 차분하고 정확한 공부 도구
+   IDEA 인쇄된 답안지: 가는 줄, 번호 칸, 정답에 찍히는 표시
+   PICTURE 한 화면에 한 문제가 놓인 문제 카드 자체
+   COLOUR 돌색 바탕, 검정 글자, 오답은 벽돌색, 정답은 짙은 초록
+   TYPE Schibsted Grotesk + 시스템 한글 글꼴
+   LAYOUT 720px 한 칼럼, 홈은 넓은 화면에서 두 칼럼 */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#16130f,#f1ede6);--mut:light-dark(#6a645b,#a79f93);--line:light-dark(#d2cdc3,#3a352f);--ok:light-dark(#1b7447,#5cc78e);--okbg:light-dark(#e2f2e8,#16301f);--bad:light-dark(#c8371e,#ff7b60);--badbg:light-dark(#fae5e0,#3b1e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:1040px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px;font-weight:700}
+h3{font-size:14px;margin:0 0 10px;font-weight:500;color:var(--mut)}
+p{margin:0}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;font-weight:500}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:default}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+/* home */
+.head{padding:clamp(28px,5vw,56px) 0 22px}
+.head p{color:var(--mut);margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:40px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+.stat b{display:block;font-size:clamp(20px,5vw,28px);line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.go small{color:var(--mut)}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;border-color:var(--ink)}
+.bars{display:grid;gap:12px}
+.bar1 .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+.bar1 .t span:last-child{color:var(--mut);white-space:nowrap}
+.trk{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--mut)}
+.trk i.g{background:var(--ok)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+/* quiz */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.top .trk{flex:1}
+.top .cnt{font-size:14px;white-space:nowrap;color:var(--mut)}
+.ic{min-width:44px;min-height:44px;border:0;background:transparent;font-size:15px;border-radius:10px}
+.ic[aria-pressed=true]{color:var(--bad);font-weight:700}
+.card{margin:18px 0 12px}
+.meta{font-size:13px;color:var(--mut);margin-bottom:10px}
+.stem{font-size:clamp(19px,4.6vw,23px);line-height:1.4;font-weight:500;margin:0 0 18px;letter-spacing:-.005em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font-size:14px;margin-top:1px}
+.opt span{flex:1;overflow-wrap:anywhere}
+.opt em{flex:none;font-style:normal;font-size:13px;font-weight:700;margin-top:3px}
+.opt:not([aria-disabled=true]):hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad b{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt.bad em{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel)}
+.fb.good{border-color:var(--ok)}.fb.good h2{color:var(--ok)}
+.fb.miss{border-color:var(--bad)}.fb.miss h2{color:var(--bad)}
+.fb p{overflow-wrap:anywhere}
+.fb small{display:block;margin-top:10px;color:var(--mut);font-size:13px}
+.nav{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 0 max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.nav .btn{flex:1}
+.nav .mid{flex:none;min-width:72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:12px 0}
+.cell{min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);font-size:14px}
+.cell.ok{background:var(--okbg);border-color:var(--ok)}
+.cell.bad{background:var(--badbg);border-color:var(--bad)}
+.cell.cur{outline:2px solid var(--ink);outline-offset:1px}
+/* result and notes */
+.score{font-size:clamp(52px,14vw,88px);line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.score small{font-size:.35em;color:var(--mut);font-weight:500;margin-left:8px}
+.list{display:grid;gap:8px;margin:12px 0}
+.list details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.list summary{cursor:pointer;padding:12px 0;display:flex;gap:10px;align-items:flex-start;min-height:44px}
+.list summary .n{flex:none;font-size:13px;color:var(--mut);margin-top:2px;white-space:nowrap}
+.list summary span:last-child{overflow-wrap:anywhere}
+.list .body{padding:0 0 14px}
+.list ol{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.list li{display:flex;gap:8px;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line)}
+.list li b{flex:none;width:20px}
+.list li.ok{border-color:var(--ok);background:var(--okbg)}
+.list li.bad{border-color:var(--bad);background:var(--badbg)}
+.list li em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding-left:6px}
+.tabs{display:flex;gap:8px;margin:18px 0 8px;flex-wrap:wrap}
+.empty{padding:28px 0;color:var(--mut)}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa input{flex:1 1 220px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:17px}
+.sa input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sa input:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.sa input.ok{border-color:var(--ok);background:var(--okbg)}
+.sa input.bad{border-color:var(--bad);background:var(--badbg)}
+.kind{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-left:8px;color:var(--mut)}
+.ansline{margin:0 0 8px;font-weight:500}
+.ansline b{font-weight:700}
+.fb .btn{margin-top:12px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .mid{min-width:64px}}
+@media(prefers-reduced-motion:no-preference){.opt,.chip,.btn{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>const DATA={"key":"pharm2-quiz-v1","title":"약리학2 예상문제","decks":{"01":"항정신병약과 리튬"},"qs":[{"n":1,"d":"01","t":"mc","s":"모든 효과적인 항정신병약에 공통적인 작용 기전은?","o":["D2 수용체 차단","NMDA 수용체 비경쟁 억제","GABA-A 수용체 촉진","D1 수용체 자극","5-HT2A 수용체 자극"],"a":1,"e":"효과가 있는 항정신병약은 모두 D2 수용체를 차단한다. 2세대는 여기에 5-HT2A 차단이 더해진다. NMDA 수용체의 비경쟁 억제는 PCP와 ketamine이 정신병을 악화시키는 기전이다.","c":"항정신병약의 공통 기전"},{"n":2,"d":"01","t":"mc","s":"2세대(비정형) 항정신병약의 핵심 작용기전은?","o":["H1 수용체의 선택적 자극 작용","5-HT2A 수용체의 역효능(inverse agonist) 작용","5-HT1A 수용체의 선택적 차단 작용","mGluR2/3 수용체의 선택적 차단 작용","Muscarine성 수용체의 선택적 자극 작용"],"a":2,"e":"2세대 항정신병약은 5-HT2A 수용체의 기본 활성(constitutive activity)을 억제하는 역효능약이다. D2 부분 효능은 aripiprazole 같은 일부 약물의 특징이다.","c":"2세대의 핵심 기전"},{"n":3,"d":"01","t":"mc","s":"항정신병약을 1세대(정형)와 2세대(비정형)로 구분하는 기준은?","o":["처음 합성된 시기의 선후 관계","경구제와 주사제 제형의 구분 여부","추체외로 부작용(EPS)의 유무","체중증가를 일으키는 정도","혈중 반감기의 길고 짧음"],"a":3,"e":"EPS가 있으면 1세대, EPS가 없거나 적으면 2세대로 구분한다. 1세대는 양성증상에, 2세대는 양성증상과 음성증상에 효과를 보인다.","c":"세대 구분"},{"n":4,"d":"01","t":"mc","s":"조현병의 dopamine 경로와 그 이상이 만드는 증상의 연결로 옳은 것은?","o":["중뇌변연계 D2 차단: 유즙분비과다","중뇌변연계 저활성: 양성증상","결절누두계 D2 차단: 추체외로 증상","중뇌피질계 저활성: 음성증상과 인지장애","흑질선조체계 과활성: prolactin 증가"],"a":4,"e":"중뇌변연계의 과활성은 양성증상을, 중뇌피질계의 저활성은 음성증상과 인지장애를 만든다. 흑질선조체계 D2 차단은 EPS를, 결절누두계 D2 차단은 prolactin 증가를 일으킨다.","c":"dopamine 경로"},{"n":5,"d":"01","t":"mc","s":"항정신병약 투여 후 무월경과 유즙분비과다가 나타나는 기전은?","o":["H1 수용체 차단에 의한 식욕 증가 반응","흑질선조체계 D2 수용체 차단에 의한 EPS","α1 수용체 차단에 의한 혈압 저하 반응","중뇌변연계 D2 수용체 초민감성에 의한 반응","결절누두계 D2 수용체 차단에 의한 prolactin 증가"],"a":5,"e":"시상하부-뇌하수체의 결절누두계에서 D2 수용체가 차단되면 dopamine의 prolactin 억제가 풀려 prolactin이 증가한다.","c":"고prolactin혈증"},{"n":6,"d":"01","t":"mc","s":"다음 중 prolactin 증가를 일으키는 대표적인 2세대 항정신병약은?","o":["Risperidone","Brexpiprazole","Olanzapine","Aripiprazole","Quetiapine"],"a":1,"e":"Risperidone과 paliperidone, 그리고 오래된 1세대 약물이 prolactin을 올린다. Olanzapine, quetiapine, aripiprazole, brexpiprazole은 prolactin 증가가 없거나 매우 적다.","c":"prolactin을 올리는 약"},{"n":7,"d":"01","t":"mc","s":"EPS 유형과 대처의 연결로 옳은 것은?","o":["지연성 운동이상증: 항콜린제 증량","급성 근긴장 이상: benztropine 같은 항콜린제 투여","급성 근긴장 이상: VMAT2 억제제 투여","가성 파킨슨증: propranolol 투여","정좌불능증: benztropine 같은 항콜린제 투여"],"a":2,"e":"급성 근긴장 이상과 가성 파킨슨증에는 항콜린제를 쓴다. 정좌불능증은 감량, propranolol, benzodiazepine으로 대처하고, 지연성 운동이상증에는 항콜린제를 쓰지 않으며 VMAT2 억제제를 쓴다.","c":"EPS 대처"},{"n":8,"d":"01","t":"mc","s":"지연성 운동이상증(tardive dyskinesia)에 대한 설명으로 옳은 것은?","o":["D2 수용체 차단 자체로 생기며 용량을 올리면 증상이 호전된다","투여 후 수 시간에서 며칠 안에 나타나며 항콜린제로 호전된다","D2 수용체 초민감성이 기전이며 항콜린제로 악화될 수 있다","원인 약을 중단하면 항상 수일 안에 완전히 사라진다","1세대에서는 생기지 않고 2세대에서만 나타나는 부작용이다"],"a":3,"e":"지연성 운동이상증은 수개월에서 수년 투여한 뒤 나타나며, D2 수용체의 초민감성이 기전이다. 치료가 어렵고 원인 약의 감량이나 변경(2세대, clozapine)을 시도하며 VMAT2 억제제를 쓴다.","c":"지연성 운동이상증"},{"n":9,"d":"01","t":"mc","s":"항정신병약을 투여한 지 몇 시간 뒤 눈이 위로 돌아가고 목과 혀의 근육이 경련하였다. 해당하는 EPS는?","o":["신경이완약악성증후군","가성 파킨슨증(pseudoparkinsonism)","지연성 운동이상증(tardive dyskinesia)","급성 근긴장 이상(acute dystonia)","정좌불능증(akathisia)"],"a":4,"e":"투여 후 수 시간에서 며칠 안에 나타나는 얼굴 찡그림, 안구 상전, 혀·목·등 근육 경련은 급성 근긴장 이상이다. 항콜린제나 diphenhydramine 주사로 치료한다.","c":"급성 근긴장 이상"},{"n":10,"d":"01","t":"mc","s":"항정신병약 투여 며칠 뒤 환자가 가만히 서 있지 못하고 계속 서성거리며 다리를 흔든다. 대처로 적절한 것은?","o":["중단 없이 용량을 유지하며 경과를 관찰한다","dantrolene 또는 bromocriptine을 투여한다","항정신병약을 고용량으로 증량한다","VMAT2 억제제인 valbenazine을 투여한다","감량하거나 propranolol, benzodiazepine을 쓴다"],"a":5,"e":"정좌불능증은 감량, β차단제(propranolol), benzodiazepine으로 대처한다. VMAT2 억제제는 지연성 운동이상증, dantrolene과 bromocriptine은 신경이완약악성증후군, diphenhydramine은 급성 근긴장 이상에 쓴다.","c":"정좌불능증"},{"n":11,"d":"01","t":"mc","s":"가성 파킨슨증(pseudoparkinsonism)의 양상이 아닌 것은?","o":["혀를 내밀고 입술을 쩝쩝거리는 반복적인 비자발적 운동","끄는 걸음걸이(shuffling gait)","안정 시 떨림","운동완만(bradykinesia)","근육 경직(rigidity)"],"a":1,"e":"혀·입술·얼굴의 반복적 비자발적 운동은 지연성 운동이상증의 양상이다. 가성 파킨슨증은 경직, 운동완만, 안정 시 떨림, pill-rolling, 끄는 걸음이 특징이다.","c":"EPS 양상 구분"},{"n":12,"d":"01","t":"mc","s":"항정신병약에서 구강건조, 변비, 배뇨곤란, 눈의 조절 장애가 나타나는 원인은?","o":["H1 수용체 차단","Muscarine성 수용체 차단","α 아드레날린 수용체 차단","5-HT2 수용체 자극","D2 수용체 차단"],"a":2,"e":"구강건조, 변비, 배뇨곤란, 조절 장애, 독성 혼돈상태는 muscarine성 수용체 차단의 결과이다. Chlorpromazine, thioridazine, clozapine, olanzapine에서 두드러진다.","c":"항콜린 부작용"},{"n":13,"d":"01","t":"mc","s":"항정신병약에서 기립성 저혈압과 발기부전, 사정곤란이 나타나는 원인은?","o":["H1 수용체 자극","5-HT2A 수용체 역효능","α 아드레날린 수용체 차단","muscarine성 수용체 차단","D2 수용체 초민감성"],"a":3,"e":"α 수용체 차단이 기립성 저혈압과 성기능 이상을 만든다. 저역가 phenothiazine인 chlorpromazine과 thioridazine에서 흔하며 평균 동맥압, 말초저항, 심장박출량이 감소한다.","c":"α 차단 부작용"},{"n":14,"d":"01","t":"mc","s":"2세대 항정신병약에서 체중증가가 나타나는 기전은?","o":["Prolactin 감소에 의한 식욕 증가","α1 수용체 자극에 의한 식욕 증가","Muscarine성 수용체 자극에 의한 작용","H1 수용체와 5-HT2 수용체 차단의 복합 작용","D2 수용체 초민감성에 의한 반응"],"a":4,"e":"체중증가는 2세대 약물의 대표 부작용이며 H1과 5-HT2 수용체의 동시 차단으로 설명된다.","c":"체중증가 기전"},{"n":15,"d":"01","t":"mc","s":"체중과 혈중 지질의 증가가 가장 큰 두 약물은?","o":["Haloperidol, fluphenazine","Lurasidone, brexpiprazole","Ziprasidone, aripiprazole","Risperidone, paliperidone","Clozapine, olanzapine"],"a":5,"e":"Clozapine과 olanzapine은 체중과 지질이 매우 크게 증가하고 당뇨병도 주로 이 두 약에서 나타난다. 특별한 적응증이 없으면 2차 선택약으로 둔다.","c":"체중·지질 증가"},{"n":16,"d":"01","t":"mc","s":"Clozapine을 일반적인 항정신병약에 반응하지 않는 환자에게만 쓰는 이유로 가장 적절한 것은?","o":["무과립구증과 발작 역치 저하 같은 중대한 독성이 있기 때문","thiazide에 의해 청소율이 크게 감소하기 때문","추체외로 독성이 가장 심하기 때문","D2 수용체 차단 작용이 전혀 없기 때문","경구 제제가 없고 주사제만 있기 때문"],"a":1,"e":"Clozapine은 치료저항성 조현병에 효과가 있고 추체외로 독성이 거의 없으며 자살 감소 효과도 있다. 그러나 무과립구증, 용량의존적 발작 역치 저하, 큰 체중·지질 증가 때문에 2차 선택약이다.","c":"clozapine 사용 원칙"},{"n":17,"d":"01","t":"mc","s":"Clozapine 투여 중 정기적으로 확인해야 하는 검사는?","o":["갑상선 기능","백혈구와 호중구 수","혈중 칼륨 농도","프로트롬빈 시간","혈중 lithium 농도"],"a":2,"e":"무과립구증이 대표 독성이므로 백혈구와 호중구 수를 정기적으로 검사한다.","c":"clozapine 모니터링"},{"n":18,"d":"01","t":"mc","s":"추체외로 독성이 가장 큰 항정신병약은?","o":["Olanzapine","Clozapine","Haloperidol","Chlorpromazine","Thiothixene"],"a":3,"e":"Haloperidol은 고역가 butyrophenone으로 추체외로 독성이 매우 높다. Chlorpromazine과 thiothixene은 중간, 2세대는 낮음에서 매우 낮음이다.","c":"추체외로 독성"},{"n":19,"d":"01","t":"mc","s":"진정작용과 혈압강하 작용이 모두 가장 큰 항정신병약은?","o":["Ziprasidone","Aripiprazole","Haloperidol","Chlorpromazine","Fluphenazine"],"a":4,"e":"Chlorpromazine은 저역가 phenothiazine으로 진정과 혈압강하 작용이 모두 높다. Haloperidol과 fluphenazine은 진정이 낮고 혈압강하가 매우 낮다.","c":"진정·혈압강하"},{"n":20,"d":"01","t":"mc","s":"저역가 phenothiazine(chlorpromazine, thioridazine)의 특징으로 옳은 것은?","o":["소량으로 효과가 나타나며 추체외로 증상이 가장 강하다","prolactin을 낮춘다","발작 역치를 높여 항경련 효과를 낸다","D2 선택성이 높아 자율신경계 부작용이 거의 없다","진정, 항콜린, α 차단 작용이 강하다"],"a":5,"e":"저역가 약물은 진정, 항콜린, α 차단이 강하고, 고역가 약물(haloperidol, fluphenazine 등)은 추체외로 증상이 강하다.","c":"저역가와 고역가"},{"n":21,"d":"01","t":"mc","s":"Thioridazine을 제외한 대부분의 1세대 항정신병약이 항구토 작용을 갖는 기전은?","o":["연수 CTZ와 위장의 D2 수용체 차단","연수 CTZ의 muscarine성 수용체 자극","연수 CTZ의 5-HT3 수용체 차단","위장의 H2 수용체 차단","GABA-A 수용체의 촉진"],"a":1,"e":"연수의 chemoreceptor trigger zone(CTZ)과 위장의 dopamine 수용체 차단이 항구토 작용을 만든다.","c":"항구토 기전"},{"n":22,"d":"01","t":"mc","s":"항구토약으로만 쓰는 phenothiazine계 약은?","o":["Haloperidol","Prochlorperazine","Thiothixene","Fluphenazine","Chlorpromazine"],"a":2,"e":"Prochlorperazine과 benzquinamide는 항구토 목적으로만 쓴다.","c":"항구토 전용 약"},{"n":23,"d":"01","t":"mc","s":"Haloperidol이 조현병 외에 적응증을 갖는 질환은?","o":["공황장애","주요 우울증의 1차 치료","뚜렛증후군과 헌팅톤무도병","파킨슨병","간질 지속상태"],"a":3,"e":"Haloperidol은 조현병과 양극성 조증기 외에 헌팅톤무도병과 뚜렛증후군에 쓴다. 정신적 흥분과 공격성이 있는 조현병에 효과적이다.","c":"haloperidol 적응증"},{"n":24,"d":"01","t":"mc","s":"고열, 근육 강직, 의식 변화, 자율신경 불안정, CK 상승을 보이는 신경이완약악성증후군의 치료로 옳은 것은?","o":["VMAT2 억제제인 valbenazine을 투여한다","원인 약을 증량하여 증상을 진정시킨다","Benztropine 같은 항콜린제만 단독으로 투여한다","원인 약을 중단하고 dantrolene 또는 bromocriptine을 투여한다","Propranolol과 benzodiazepine을 병용 투여한다"],"a":4,"e":"신경이완약악성증후군은 드물지만 생명을 위협하는 반응이다. 원인 약을 즉시 중단하고 보조요법을 시행하며 dantrolene과 bromocriptine을 쓴다.","c":"NMS 치료"},{"n":25,"d":"01","t":"mc","s":"Quetiapine의 특징으로 옳은 것은?","o":["prolactin 증가가 가장 크다","체중증가가 2세대 중 가장 적다","무과립구증 위험 때문에 정기 혈구 검사가 필요하다","반감기가 길어 주 1회 투여한다","반감기가 짧아 하루 2회 복용하며 QT 연장 경고가 있다"],"a":5,"e":"Quetiapine은 H1, α1, M 수용체 친화도가 D2보다 높고 체중·지질 증가는 중간이며 prolactin은 거의 올리지 않는다. 짧은 반감기로 하루 2번 복용하고 QT 연장 경고가 있다.","c":"quetiapine"},{"n":26,"d":"01","t":"mc","s":"Risperidone의 대표적인 단점으로 옳은 것은?","o":["고용량에서 EPS, 저혈압, 고prolactin혈증","QT 연장과 torsades de pointes가 대표적인 것","무과립구증과 발작 역치 저하가 나타나는 것","체중과 지질이 가장 크게 증가하는 것","고용량에서 발작 역치가 용량의존적으로 낮아지는 것"],"a":1,"e":"Risperidone은 낮은 용량에서 추체외로 기능이상이 거의 없지만 고용량에서는 EPS와 저혈압이 나타나고 prolactin을 올린다. 체중·지질 증가는 적은 편이다.","c":"risperidone"},{"n":27,"d":"01","t":"mc","s":"Olanzapine에 대한 설명으로 옳은 것은?","o":["추체외로 독성이 매우 높은 고역가 약이다","양성증상과 음성증상에 모두 효과가 있고 체중증가가 크다","D2 수용체 부분 효능약으로 작용한다","5-HT2A보다 D2 친화도가 월등히 높은 약이다","Prolactin을 현저하게 올리는 약이다"],"a":2,"e":"Olanzapine은 5-HT2A, H1에 대한 친화도가 D2보다 높은 2세대 약으로, 추체외로 기능이상과 prolactin 증가는 거의 없고 체중증가, 당뇨병, 고콜레스테롤혈증이 문제가 된다.","c":"olanzapine"},{"n":28,"d":"01","t":"mc","s":"양극성우울증 치료에 FDA 허가를 받은 약은?","o":["Risperidone","Haloperidol","Quetiapine","Ziprasidone","Chlorpromazine"],"a":3,"e":"양극성우울증에는 quetiapine, lurasidone, cariprazine, lumateperone, olanzapine/fluoxetine 혼합제제가 허가되어 있다. Chlorpromazine, risperidone, ziprasidone은 조증기에 허가된 약이다.","c":"양극성우울증 치료약"},{"n":29,"d":"01","t":"mc","s":"긴장형(catatonic) 조현병에서 긴장증을 완화시키기 위해 먼저 쓰는 치료는?","o":["Haloperidol 고용량 경구 투여","Clozapine 즉시 고용량 투여","Lithium 단독 투여","Benzodiazepine 정맥 투여","Propranolol 투여"],"a":4,"e":"긴장형 조현병은 benzodiazepine 정맥 투여로 잘 치료된다. 긴장증이 완화된 뒤 정신병적 요소에 항정신병약이 필요할 수 있다.","c":"긴장형 조현병"},{"n":30,"d":"01","t":"mc","s":"Lithium의 작용기전으로 옳은 것은?","o":["D2 수용체 차단과 5-HT2A 역효능","Dopamine 수송체 억제와 MAO 억제","Muscarine성 수용체와 H1 수용체 차단","GABA-A 수용체 촉진과 Cl- 유입 증가","Inositol 신호전달 억제와 GSK-3 억제"],"a":5,"e":"Lithium은 inositol 신호전달과 glycogen synthase kinase-3(GSK-3)의 억제가 주된 기전이다. 자율신경계나 특정 중추 수용체에 대한 유의한 길항작용과 진정 효과는 없다.","c":"lithium 기전"},{"n":31,"d":"01","t":"mc","s":"Lithium에 대한 설명으로 옳은 것은?","o":["신장으로 제거되며 치료범위가 좁아 혈중농도를 모니터한다","진정 효과가 강하고 작용이 빠르게 나타난다","간에서 CYP로 대사되며 치료범위가 넓어 모니터가 필요 없다","자율신경계 수용체 길항이 주된 기전이다","작용이 수 시간 안에 나타나 조증을 즉시 조절한다"],"a":1,"e":"Lithium은 경구 투여하며 신장으로 제거되고 반감기는 약 20시간이다. 작용이 천천히 나타나 심한 조증에는 항정신병약이나 benzodiazepine을 병용하고, 장기 복용으로 재발을 예방한다.","c":"lithium 약동학"},{"n":32,"d":"01","t":"mc","s":"Lithium의 청소율을 낮춰 혈중 농도를 올리는 약물군은?","o":["Penicillin과 sulfonamide","Thiazide 이뇨제와 일부 NSAID","Digoxin과 warfarin","Benzodiazepine과 항히스타민제","Rifampin과 phenobarbital"],"a":2,"e":"Lithium은 신장에서 제거되므로 thiazide와 일부 NSAID가 청소율을 낮춰 독성 위험을 높인다.","c":"lithium 상호작용"},{"n":33,"d":"01","t":"mc","s":"다음 중 lithium의 독성이 아닌 것은?","o":["부정맥","갑상샘저하증","무과립구증","진전","부종"],"a":3,"e":"Lithium의 독성은 진전, 부종, 갑상샘저하증, 신장기능장애, 부정맥이다. 무과립구증은 clozapine의 대표 독성이다. 임신 범주는 D이다.","c":"lithium 독성"},{"n":34,"d":"01","t":"mc","s":"Valproic acid에 대한 설명으로 옳은 것은?","o":["간수치를 낮추는 효과가 있는 약이다","빠르게 순환하는 양극성장애에는 효과가 없다","대표 독성은 발진과 Stevens-Johnson 증후군이다","급성 조증의 1차 선택약이며 lithium 불응 환자에도 효과가 있다","CYP3A4를 강하게 유도하여 상호작용이 많다"],"a":4,"e":"Valproic acid는 항경련약으로 쓰이며 항조증 작용이 증명되어 급성 조증의 1차 선택약으로 사용이 늘었다. 단점은 간수치 상승이고 진전, 체중증가, 약물대사 억제도 있다.","c":"valproic acid"},{"n":35,"d":"01","t":"mc","s":"Carbamazepine을 다른 양극성장애 약물과 병용하기 어려운 가장 큰 이유는?","o":["lithium과 신장 제거 경로가 같기 때문","반감기가 지나치게 길기 때문","5-HT2A 수용체를 자극하기 때문","간수치를 크게 올리기 때문","CYP3A4를 유도하는 약물 상호작용"],"a":5,"e":"Carbamazepine은 활성 대사물을 만들고 P450 효소를 유도하여 약물 상호작용이 많다. Lithium이 최적의 효과를 내지 못할 때 대안으로 쓰인다.","c":"carbamazepine"},{"n":36,"d":"01","t":"mc","s":"Lamotrigine을 천천히 증량하는 이유가 되는 주요 독성은?","o":["발진, Stevens-Johnson 증후군","간수치 상승과 진전","QT 연장과 torsades de pointes","체중증가와 당뇨병","무과립구증과 발작 역치 저하"],"a":1,"e":"Lamotrigine의 독성은 발진이며 Stevens-Johnson 증후군으로 진행할 수 있다. Valproate 병용 시 lamotrigine 농도가 올라 발진 위험이 커진다.","c":"lamotrigine 독성"},{"n":37,"d":"01","t":"mc","s":"양극성장애에 때때로 쓰이지만 FDA 승인이 없는 약은?","o":["Carbamazepine","Gabapentin","Valproic acid","Lithium","Lamotrigine"],"a":2,"e":"Gabapentin, oxcarbazepine, topiramate는 때때로 쓰이나 FDA 승인이 없다. Gabapentin과 oxcarbazepine은 항조증 효과가 없다.","c":"승인되지 않은 항경련약"},{"n":38,"d":"01","t":"mc","s":"Clozapine을 최고 용량으로 써도 효과가 없을 때 효과를 증강시키는 치료는?","o":["Benztropine 추가","Risperidone 추가","전기경련요법(ECT) 병용","Thioridazine 추가","Propranolol 추가"],"a":3,"e":"Clozapine이 최고 용량에서도 효과가 없으면 ECT가 효과를 증강시킬 수 있다. Clozapine에 risperidone을 추가하는 것은 이득이 없다.","c":"ECT 병용"},{"n":39,"d":"01","t":"mc","s":"Phenothiazine 계열 중 곁사슬이 piperidine인 약은?","o":["Fluphenazine","Trifluoperazine","Chlorpromazine","Thioridazine","Haloperidol"],"a":4,"e":"Chlorpromazine은 aliphatic, thioridazine은 piperidine, fluphenazine과 trifluoperazine과 perphenazine은 piperazine 곁사슬이다. Haloperidol은 butyrophenone이다.","c":"phenothiazine 분류"},{"n":40,"d":"01","t":"mc","s":"PCP와 ketamine이 조현병 환자의 정신병을 악화시키는 것과 관련된 수용체는?","o":["5-HT2A 수용체","D2 수용체","H1 수용체","Muscarine성 수용체","NMDA 수용체"],"a":5,"e":"PCP와 ketamine은 NMDA 수용체의 비경쟁 억제약이다. GABA성 사이신경의 NMDA 수용체 기능저하가 glutamate성 활성을 탈억제한다는 것이 glutamate 가설이다.","c":"glutamate 가설"},{"n":41,"d":"01","t":"mc","s":"LSD와 mescaline의 환각 작용과 관련된 수용체는?","o":["5-HT2A 수용체의 흥분","GABA-A 수용체의 흥분","NMDA 수용체의 흥분","H1 수용체의 차단","D2 수용체의 차단"],"a":1,"e":"환각약의 효과는 5-HT2A(5-HT2C 포함) 수용체의 흥분으로 설명되며, 2세대 항정신병약은 이 수용체를 차단한다.","c":"serotonin 가설"},{"n":42,"d":"01","t":"mc","s":"Reserpine의 작용기전은?","o":["시냅스에서 norepinephrine 재흡수 차단","소포 아민수송체 차단으로 신경전달물질 저장 고갈","5-HT2A 수용체 역효능","D2 수용체 차단","MAO 억제"],"a":2,"e":"Reserpine은 Rauwolfia serpentina에서 추출한 알칼로이드로 교감신경말단의 저장 소포에서 아민 수송을 막아 신경전달물질을 고갈시킨다. 독성은 정신 우울증과 위장관 장애이다.","c":"reserpine"},{"n":43,"d":"01","t":"sa","s":"QT 연장과 torsades de pointes, 급사 위험 때문에 최초 시판약이 2005년 이후 판매 중단된 저역가 phenothiazine은?","a":"Thioridazine","k":["Thioridazine","thioridazine","티오리다진","치오리다진"],"e":"Thioridazine은 QT 간격 증가와 ST 분절·T파 이상을 일으키고 투약을 중지하면 회복된다. 다른 약을 쓸 수 없거나 효과가 없을 때만 복제약을 이차 약으로 쓴다.","c":"thioridazine 심장독성"},{"n":44,"d":"01","t":"sa","s":"2세대 항정신병약의 시작이자 5-HT2A 차단 항정신병약의 원형이며, 무과립구증 위험이 있는 약은?","a":"Clozapine","k":["Clozapine","clozapine","클로자핀"],"e":"Clozapine은 dibenzodiazepine 계열이고 치료저항성 조현병에 쓴다.","c":"clozapine"},{"n":45,"d":"01","t":"sa","s":"비정형 항정신병약 중 체중증가가 가장 적고 QTc 연장 경고가 있는 약은?","a":"Ziprasidone","k":["Ziprasidone","ziprasidone","지프라시돈"],"e":"Ziprasidone은 dihydroindolone 계열로 비경구 제제가 있고 체중증가가 가장 적다.","c":"ziprasidone"},{"n":46,"d":"01","t":"sa","s":"Dopamine 부분효능약으로 2세대이면서 체중증가가 약하고 반감기가 긴 약은?","a":"Aripiprazole","k":["Aripiprazole","aripiprazole","아리피프라졸"],"e":"Aripiprazole은 D2 부분효능약이며 추체외로 독성과 진정이 매우 낮다. 같은 부분효능약으로 brexpiprazole이 있다.","c":"aripiprazole"},{"n":47,"d":"01","t":"sa","s":"Depot 제제(enanthate, decanoate)가 있는 고역가 phenothiazine은?","a":"Fluphenazine","k":["Fluphenazine","fluphenazine","플루페나진"],"e":"Fluphenazine은 piperazine 곁사슬의 고역가 약물로 depot 형태가 있고 추체외로 증상이 강하다.","c":"fluphenazine"},{"n":48,"d":"01","t":"sa","s":"Haloperidol이 속하는 화학 계열은?","a":"Butyrophenone","k":["Butyrophenone","butyrophenone","부티로페논"],"e":"Haloperidol은 고역가 butyrophenone으로 1세대의 대표 약이다.","c":"haloperidol 계열"},{"n":49,"d":"01","t":"sa","s":"Phenothiazine 중 곁사슬이 aliphatic인 대표 약으로 최초의 항정신병약은?","a":"Chlorpromazine","k":["Chlorpromazine","chlorpromazine","클로르프로마진","클로로프로마진"],"e":"Chlorpromazine은 2-Cl과 aliphatic 곁사슬을 가진 저역가 약물로, 진정·항콜린·α 차단이 강하다.","c":"chlorpromazine"},{"n":50,"d":"01","t":"sa","s":"항정신병약 치료 중 수개월에서 수년 뒤 나타나는 EPS로, D2 수용체 초민감성이 기전인 것은?","a":"지연성 운동이상증","k":["지연성 운동이상증","지연이상운동증","tardive dyskinesia","TD"],"e":"지연성 운동이상증은 얼굴, 혀, 목 등의 비자발적 움직임이 특징이며 치료가 어렵다.","c":"지연성 운동이상증"},{"n":51,"d":"01","t":"sa","s":"지연성 운동이상증에 쓰는 VMAT2 억제제 한 가지는?","a":"Valbenazine","k":["Valbenazine","valbenazine","발베나진","deutetrabenazine","듀테트라베나진","tetrabenazine","테트라베나진"],"e":"VMAT2 억제제(valbenazine 등)가 지연성 운동이상증에 쓰이며 항콜린제는 오히려 악화시킬 수 있다.","c":"TD 치료"},{"n":52,"d":"01","t":"sa","s":"급성 근긴장 이상과 가성 파킨슨증에 쓰는 항콜린제 중 benztropine 외에 주사로 쓰는 항히스타민제는?","a":"Diphenhydramine","k":["Diphenhydramine","diphenhydramine","디펜히드라민","디펜하이드라민"],"e":"급성 근긴장 이상은 benztropine 같은 항콜린제 또는 diphenhydramine 주사로 치료한다.","c":"급성 근긴장 이상 치료"},{"n":53,"d":"01","t":"sa","s":"신경이완약악성증후군 치료에 쓰는 골격근 이완제는?","a":"Dantrolene","k":["Dantrolene","dantrolene","단트롤렌","단트로렌"],"e":"신경이완약악성증후군은 원인 약 중단과 보조요법에 dantrolene과 bromocriptine을 쓴다.","c":"NMS 치료약"},{"n":54,"d":"01","t":"sa","s":"Carbamazepine이 유도하여 약물 상호작용을 일으키는 CYP 동종효소는?","a":"CYP3A4","k":["CYP3A4","cyp3a4","3a4"],"e":"Carbamazepine은 CYP3A4 유도 경향 때문에 양극성장애의 표준 약물과 병용하기 어렵다.","c":"carbamazepine 상호작용"},{"n":55,"d":"01","t":"sa","s":"Valproic acid의 대표적인 단점으로 상승하는 검사 수치는?","a":"간수치(간기능 이상)","k":["간수치(간기능 이상)","간수치","간기능","간기능이상","간기능장애","간독성","ast","alt","ast/alt","간효소","간효소수치"],"e":"Valproic acid의 독성은 간수치 상승(간기능장애), 진전, 체중증가, 약물대사 억제이다.","c":"valproic acid 독성"},{"n":56,"d":"01","t":"sa","s":"Lamotrigine과 병용하면 lamotrigine 농도를 올려 발진 위험을 키우는 기분안정약은?","a":"Valproic acid (valproate)","k":["Valproic acid (valproate)","valproicacid","valproate","발프로산","발프로에이트","valproicacid(valproate)","발프로산나트륨"],"e":"Valproate는 약물대사를 억제하여 lamotrigine 농도를 올리므로 병용 시 발진 위험이 커진다.","c":"lamotrigine 상호작용"}]};</script>
+<script>
+{
+const Q=DATA.qs,DK=DATA.decks,byN=Object.fromEntries(Q.map(q=>[q.n,q]));
+const KEY=DATA.key;
+const defOpt=()=>({decks:[],target:'all',type:'all',order:'seq',count:0});
+let st={rec:{},mark:{},sess:null,opt:defOpt()},canSave=true;
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.rec)st={rec:r.rec,mark:r.mark||{},sess:r.sess||null,opt:{...defOpt(),...(r.opt||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));canSave=true}catch(e){canSave=false}};
+try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){canSave=false}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+let view='home',tab='wrong',grid=false,armed=false,timer=0,draft='';
+const decks=Object.keys(DK);
+const norm=s=>String(s).toLowerCase().replace(/[\s\-_.,;:\/()\[\]{}'"·∙+*=<>~!?]/g,'');
+const grade=(q,v)=>{const x=norm(v);return !!x&&q.k.some(k=>norm(k)===x)};
+const isSa=q=>q.t==='sa';
+const right=(q,p)=>p==null?false:isSa(q)?!!p.ok:p===q.a;
+const bad=n=>st.rec[n]&&!st.rec[n].ok;
+const pool=()=>{const o=st.opt;return Q.filter(q=>(!o.decks.length||o.decks.includes(q.d))&&(o.type==='all'||q.t===o.type)&&(o.target==='all'||(o.target==='new'&&!st.rec[q.n])||(o.target==='wrong'&&bad(q.n))||(o.target==='mark'&&st.mark[q.n])))};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const begin=(ids,label,keepAll)=>{let l=st.opt.order==='rand'?shuffle(ids):ids.slice();if(!keepAll&&st.opt.count&&l.length>st.opt.count)l=l.slice(0,st.opt.count);st.sess={ids:l,i:0,pick:{},label,done:false};save();view='quiz';grid=false;draft='';render()};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const nMc=Q.filter(q=>!isSa(q)).length,nSa=Q.length-nMc;
+const homeV=()=>{
+  const o=st.opt,p=pool(),tried=Object.keys(st.rec).length,okc=Object.values(st.rec).filter(r=>r.ok).length,wr=Object.keys(st.rec).filter(bad).length,mk=Object.keys(st.mark).length;
+  const s=st.sess,resume=s&&!s.done?`<div class="panel resume"><div><h2>풀던 문제가 있습니다</h2><p>${esc(s.label)} · ${Object.keys(s.pick).length} / ${s.ids.length}문제 진행</p></div><button class="btn pri" data-a="cont">이어서 풀기</button></div>`:'';
+  const chip=(a,v,t,on)=>`<button class="chip" data-a="${a}" data-v="${v}" aria-pressed="${on}">${esc(t)}</button>`;
+  const bars=decks.map(d=>{const qs=Q.filter(q=>q.d===d),dn=qs.filter(q=>st.rec[q.n]).length,ok=qs.filter(q=>st.rec[q.n]&&st.rec[q.n].ok).length;
+    return `<div class="bar1"><div class="t"><span>${esc(DK[d])}</span><span>${ok} 정답 · ${dn} / ${qs.length}</span></div><div class="trk"><i style="width:${pct(dn,qs.length)}%"></i><i class="g" style="width:${pct(ok,qs.length)}%"></i></div></div>`}).join('');
+  return `<div class="wrap wide"><div class="head"><h1>${esc(DATA.title)}</h1><p>객관식 ${nMc}문항, 단답형 ${nSa}문항. 한 문제씩 풀고 바로 정답과 해설을 확인합니다.</p></div>${resume}
+  <div class="cols"><div class="panel"><h2>새로 풀기</h2>
+  <h3>범위 (여러 개 선택 가능, 비우면 전체)</h3><div class="row">${decks.map(d=>chip('deck',d,DK[d],o.decks.includes(d))).join('')}</div>
+  <h3>유형</h3><div class="row">${[['all','전부'],['mc','객관식'],['sa','단답형']].map(([v,t])=>chip('type',v,t,o.type===v)).join('')}</div>
+  <h3>문제</h3><div class="row">${[['all','전부'],['new','안 푼 문제만'],['wrong','오답만'],['mark','북마크만']].map(([v,t])=>chip('target',v,t,o.target===v)).join('')}</div>
+  <h3>순서</h3><div class="row">${chip('order','seq','번호 순',o.order==='seq')}${chip('order','rand','섞기',o.order==='rand')}</div>
+  <h3>문제 수</h3><div class="row">${[[0,'전부'],[20,'20문제'],[50,'50문제']].map(([v,t])=>chip('count',v,t,o.count===v)).join('')}</div>
+  <div class="go"><button class="btn pri" data-a="start" ${p.length?'':'disabled'}>${p.length?'시작하기 · '+(o.count&&p.length>o.count?o.count:p.length)+'문제':'해당하는 문제가 없습니다'}</button><small>조건에 맞는 문제 ${p.length}개</small></div></div>
+  <div><div class="stats"><div class="stat"><b>${tried}<small style="font-size:14px;color:var(--mut)"> / ${Q.length}</small></b><span>푼 문제</span></div><div class="stat"><b>${tried?pct(okc,tried)+'%':'-'}</b><span>최근 정답률</span></div><div class="stat"><b>${wr}</b><span>오답</span></div><div class="stat"><b>${mk}</b><span>북마크</span></div></div>
+  <div class="panel"><h2>범위별 진행</h2><div class="bars">${bars}</div>
+  <div class="foot"><button class="btn sm" data-a="notes" data-v="wrong">오답 노트</button><button class="btn sm" data-a="notes" data-v="mark">북마크 보기</button><button class="btn sm" data-a="reset">${armed?'정말 지울까요? 한 번 더 누르세요':'기록 초기화'}</button></div>
+  <p class="note">${canSave?'진행 상황은 이 기기의 브라우저에 자동 저장됩니다. 기기마다 따로 쌓입니다.':'이 브라우저에서는 저장이 막혀 있어 새로 고침하면 기록이 사라집니다.'}</p></div></div></div></div>`;
+};
+const quizV=()=>{
+  const s=st.sess,n=s.ids[s.i],q=byN[n],p=s.pick[n],tot=s.ids.length,dn=Object.keys(s.pick).length,last=s.i===tot-1,done=p!=null,ok=right(q,p);
+  let body='';
+  if(!isSa(q)){
+    body=`<div class="opts">${q.o.map((t,k)=>{const i=k+1;let c='opt';if(done)c+=i===q.a?' ok':i===p?' bad':' dim';
+      return `<button class="${c}" data-a="pick" data-v="${i}" ${done?'aria-disabled="true"':''}><b>${i}</b><span>${esc(t)}</span>${done&&i===q.a?'<em>정답</em>':done&&i===p?'<em>내 선택</em>':''}</button>`}).join('')}</div>`;
+  }else if(!done){
+    body=`<div class="sa"><input id="sa" type="text" value="${esc(draft)}" placeholder="답을 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답"><button class="btn pri" data-a="submit">확인</button><button class="btn" data-a="giveup">모르겠어요</button></div><p class="note">영어 약물명이나 한글 표기 모두 인정되고, 띄어쓰기와 대소문자는 구분하지 않습니다.</p>`;
+  }else{
+    body=`<div class="sa"><input class="${ok?'ok':'bad'}" value="${esc(p.v||'(입력 없음)')}" disabled aria-label="내 답"></div>`;
+  }
+  const head=done?(isSa(q)?(ok?'정답입니다':'오답입니다'):(ok?'정답입니다':'오답입니다. 정답은 '+q.a+'번')):'';
+  const fb=done?`<section class="fb ${ok?'good':'miss'}" aria-live="polite"><h2>${head}</h2>${isSa(q)?`<p class="ansline">정답: <b>${esc(q.a)}</b></p>`:''}<p>${esc(q.e)}</p>${q.c?`<small>핵심 개념: ${esc(q.c)}</small>`:''}${isSa(q)?`<button class="btn sm" data-a="flip">${ok?'오답으로 바꾸기':'표현만 다르고 맞았어요 (정답으로 바꾸기)'}</button>`:''}</section>`:'';
+  const cells=grid?`<div class="grid">${s.ids.map((id,i)=>{const pk=s.pick[id];return `<button class="cell ${pk!=null?(right(byN[id],pk)?'ok':'bad'):''} ${i===s.i?'cur':''}" data-a="jump" data-v="${i}">${i+1}</button>`}).join('')}</div>`:'';
+  return `<div class="wrap"><header class="top"><button class="ic" data-a="home" aria-label="홈으로">홈</button><div class="trk"><i style="width:${pct(dn,tot)}%"></i></div><span class="cnt">${s.i+1} / ${tot}</span><button class="ic" data-a="mark" data-v="${n}" aria-pressed="${!!st.mark[n]}" aria-label="북마크">${st.mark[n]?'★ 북마크':'☆ 북마크'}</button></header>
+  ${cells}<main class="card"><div class="meta">${esc(DK[q.d])} · 문제 ${n}<span class="kind">${isSa(q)?'단답형':'객관식'}</span></div><h1 class="stem">${esc(q.s)}</h1>${body}${fb}</main>
+  <nav class="nav"><button class="btn" data-a="prev" ${s.i?'':'disabled'}>이전</button><button class="btn mid" data-a="grid" aria-pressed="${grid}">${grid?'닫기':'목록'}</button><button class="btn ${done?'pri':''}" data-a="next">${last?'결과 보기':'다음'}</button></nav></div>`;
+};
+const resultV=()=>{
+  const s=st.sess,tot=s.ids.length,ok=s.ids.filter(n=>right(byN[n],s.pick[n])),wr=s.ids.filter(n=>s.pick[n]!=null&&!right(byN[n],s.pick[n])),skip=tot-ok.length-wr.length;
+  const byD=decks.map(d=>{const ids=s.ids.filter(n=>byN[n].d===d);if(!ids.length)return '';const k=ids.filter(n=>right(byN[n],s.pick[n])).length;return `<div class="bar1"><div class="t"><span>${esc(DK[d])}</span><span>${k} / ${ids.length}</span></div><div class="trk"><i class="g" style="width:${pct(k,ids.length)}%"></i></div></div>`}).join('');
+  const items=wr.map(n=>`<button class="btn sm" data-a="jump" data-v="${s.ids.indexOf(n)}" data-r="1">문제 ${n}</button>`).join(' ');
+  return `<div class="wrap"><div class="head"><h3>${esc(s.label)}</h3><div class="score">${ok.length}<small>/ ${tot} · ${pct(ok.length,tot)}%</small></div><p>${skip?`풀지 않은 문제 ${skip}개 · `:''}오답 ${wr.length}개</p></div>
+  <div class="panel"><h2>범위별 결과</h2><div class="bars">${byD}</div></div>
+  ${wr.length?`<div class="panel" style="margin-top:12px"><h2>틀린 문제</h2><div class="row" style="margin:0">${items}</div></div>`:''}
+  <div class="foot" style="padding-bottom:40px">${wr.length?'<button class="btn pri" data-a="retrywrong">틀린 문제만 다시 풀기</button>':''}<button class="btn ${wr.length?'':'pri'}" data-a="retryall">같은 문제 처음부터 다시</button><button class="btn" data-a="home">홈으로</button></div></div>`;
+};
+const notesV=()=>{
+  const ids=Q.filter(q=>tab==='wrong'?bad(q.n):st.mark[q.n]).map(q=>q.n);
+  const it=ids.map(n=>{const q=byN[n],r=st.rec[n],my=r&&r.last;
+    const opts=isSa(q)?`<p class="ansline">정답: <b>${esc(q.a)}</b>${r&&!r.ok?` · 내 답: ${esc(typeof my==='string'&&my?my:'(입력 없음)')}`:''}</p>`:`<ol>${q.o.map((t,k)=>{const i=k+1,c=i===q.a?'ok':(my===i&&!r.ok?'bad':'');return `<li class="${c}"><b>${i}</b><span>${esc(t)}</span>${i===q.a?'<em>정답</em>':c==='bad'?'<em>내 선택</em>':''}</li>`}).join('')}</ol>`;
+    return `<details><summary><span class="n">문제 ${n}</span><span>${esc(q.s)}</span></summary><div class="body">${opts}<p>${esc(q.e)}</p><div class="row" style="margin:12px 0 0"><button class="btn sm" data-a="mark" data-v="${n}">${st.mark[n]?'북마크 해제':'북마크'}</button></div></div></details>`}).join('');
+  return `<div class="wrap"><div class="head" style="padding-bottom:6px"><h1>${tab==='wrong'?'오답 노트':'북마크'}</h1><p>${tab==='wrong'?'가장 최근에 틀린 문제만 모입니다. 다시 맞히면 목록에서 빠집니다.':'별표를 눌러 둔 문제입니다.'}</p></div>
+  <div class="tabs"><button class="chip" data-a="notes" data-v="wrong" aria-pressed="${tab==='wrong'}">오답 ${Object.keys(st.rec).filter(bad).length}</button><button class="chip" data-a="notes" data-v="mark" aria-pressed="${tab==='mark'}">북마크 ${Object.keys(st.mark).length}</button></div>
+  <div class="row"><button class="btn pri sm" data-a="retrylist" ${ids.length?'':'disabled'}>이 목록 풀기</button><button class="btn sm" data-a="home">홈으로</button></div>
+  <div class="list">${it||'<p class="empty">아직 없습니다.</p>'}</div><div style="height:40px"></div></div>`;
+};
+const render=()=>{
+  if(view==='quiz'&&(!st.sess||!st.sess.ids.length))view='home';
+  $('#app').innerHTML=view==='quiz'?quizV():view==='result'?resultV():view==='notes'?notesV():homeV();
+  const inp=$('#sa');if(inp&&view==='quiz'&&!inp.disabled&&matchMedia('(hover:hover)').matches)inp.focus();
+};
+const top=()=>window.scrollTo(0,0);
+const toggle=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+const next=()=>{const s=st.sess;draft='';if(s.i<s.ids.length-1){s.i++;save();grid=false;render();top()}else{s.done=true;save();view='result';render();top()}};
+const prev=()=>{const s=st.sess;if(s.i>0){draft='';s.i--;save();render();top()}};
+const record=(n,ok,last)=>{const r=st.rec[n]||{t:0,w:0};r.t++;r.ok=ok;r.last=last;if(!ok)r.w++;st.rec[n]=r};
+const pick=c=>{const s=st.sess,n=s.ids[s.i],q=byN[n];if(isSa(q)||s.pick[n]!=null)return;s.pick[n]=c;record(n,c===q.a,c);save();render()};
+const submit=giveup=>{const s=st.sess,n=s.ids[s.i],q=byN[n];if(!isSa(q)||s.pick[n]!=null)return;const v=giveup?'':($('#sa')?$('#sa').value:draft).trim();if(!giveup&&!v)return;const ok=giveup?false:grade(q,v);s.pick[n]={v,ok};record(n,ok,v);draft='';save();render()};
+const flip=()=>{const s=st.sess,n=s.ids[s.i],p=s.pick[n],r=st.rec[n];if(!p)return;p.ok=!p.ok;r.ok=p.ok;if(!p.ok)r.w++;else r.w=Math.max(0,r.w-1);save();render()};
+const act=(a,v,el)=>{
+  if(a==='deck'){st.opt.decks=toggle(st.opt.decks,v)}
+  else if(a==='target')st.opt.target=v;
+  else if(a==='type')st.opt.type=v;
+  else if(a==='order')st.opt.order=v;
+  else if(a==='count')st.opt.count=+v;
+  else if(a==='start'){begin(pool().map(q=>q.n),'새로 풀기');top();return}
+  else if(a==='cont'){view='quiz';render();top();return}
+  else if(a==='home'){view='home';armed=false}
+  else if(a==='notes'){tab=v;view='notes'}
+  else if(a==='pick')return pick(+v);
+  else if(a==='submit')return submit(false);
+  else if(a==='giveup')return submit(true);
+  else if(a==='flip')return flip();
+  else if(a==='next')return next();
+  else if(a==='prev')return prev();
+  else if(a==='grid')grid=!grid;
+  else if(a==='jump'){st.sess.i=+v;draft='';save();grid=false;if(el&&el.dataset.r)view='quiz';render();top();return}
+  else if(a==='mark'){if(st.mark[v])delete st.mark[v];else st.mark[v]=1}
+  else if(a==='retrywrong'){begin(st.sess.ids.filter(n=>st.sess.pick[n]!=null&&!right(byN[n],st.sess.pick[n])),'틀린 문제 다시 풀기',true);top();return}
+  else if(a==='retryall'){begin(st.sess.ids,'다시 풀기',true);top();return}
+  else if(a==='retrylist'){begin(Q.filter(q=>tab==='wrong'?bad(q.n):st.mark[q.n]).map(q=>q.n),tab==='wrong'?'오답 다시 풀기':'북마크 풀기',true);top();return}
+  else if(a==='reset'){if(!armed){armed=true;clearTimeout(timer);timer=setTimeout(()=>{armed=false;if(view==='home')render()},4000)}else{st.rec={};st.mark={};st.sess=null;armed=false;save()}}
+  save();render();
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a,t.dataset.v,t)});
+document.addEventListener('input',e=>{if(e.target.id==='sa')draft=e.target.value});
+document.addEventListener('keydown',e=>{
+  if(view!=='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s=st.sess,q=byN[s.ids[s.i]],done=s.pick[q.n]!=null;
+  if(e.target.id==='sa'){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit(false)}return}
+  if(!isSa(q)&&/^[1-5]$/.test(e.key))pick(+e.key);
+  else if(e.key==='ArrowRight'||(e.key==='Enter'&&done&&!/BUTTON/.test(document.activeElement.tagName)))next();
+  else if(e.key==='ArrowLeft')prev();
+});
+render();
+}
+</script>
+</body>
+</html>
